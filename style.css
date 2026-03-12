@@ -8,8 +8,9 @@
 .container{
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(135deg, #00cf3e, #b2e623);
+    background: linear-gradient(133deg, #015c4e, #a8ff1c);
     padding: 10px;
+    
 }
 
 
@@ -23,7 +24,7 @@
 }
 
 .Ludo-APP h2{
-    color: #002765;
+    color: #015c4e;
     display: flex;
     align-items: center;
     margin-bottom: 20px;
@@ -56,8 +57,8 @@ button{
     border: none;
     outline: none;
     padding: 16px 50px;
-    background: #00b98b;
-    color: #fff;
+    background: #015c4e;
+    color: #a8ff1c;
     font-size: 16px;
     cursor: pointer;
     border-radius: 40px;
