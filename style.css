@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    border: border-box;
+    box-sizing: border-box;
 }
 
 .container{
@@ -56,10 +56,11 @@ input{
 button{
     border: none;
     outline: none;
-    padding: 16px 50px;
+    padding: 16px 25px;
     background: #015c4e;
     color: #a8ff1c;
     font-size: 16px;
+    font-weight: 550;
     cursor: pointer;
     border-radius: 40px;
 }
@@ -110,4 +111,29 @@ ul li span{
 
 ul li span:hover{
     background: #edeef0;
+}
+
+h2{
+    justify-content: center;
+}
+
+
+@media (max-width: 600px){
+
+    .Ludo-APP{
+        padding: 25px 20px 30px;
+    }
+
+    .linha{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    button{
+        width: 100%;
+        padding: 14px;
+    }
+
 }
