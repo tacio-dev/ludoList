@@ -8,7 +8,7 @@
 .container{
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(133deg, #015c4e, #a8ff1c);
+    background: linear-gradient(133deg, #410002, #d93951);
     padding: 10px;
     
 }
@@ -17,14 +17,14 @@
 .Ludo-APP{
     width: 100%;
     max-width: 540px;
-    background: #fff;
+    background: #fff2ea;
     margin: 100px auto 20px;
     padding: 40px 30px 70px;
     border-radius: 25px
 }
 
 .Ludo-APP h2{
-    color: #015c4e;
+    color: #850122;
     display: flex;
     align-items: center;
     margin-bottom: 20px;
@@ -39,7 +39,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #edeef0;
+    background: #fff9f5;
     border-radius: 30px;
     padding-left: 20px;
     margin-bottom: 25px;
@@ -57,8 +57,8 @@ button{
     border: none;
     outline: none;
     padding: 16px 25px;
-    background: #015c4e;
-    color: #a8ff1c;
+    background: #850122; 
+    color: #fff2ea;
     font-size: 16px;
     font-weight: 550;
     cursor: pointer;
@@ -67,11 +67,12 @@ button{
 
 ul li{
     list-style: none;
-    font-size: 17px;
+    font-size: 18px;
     padding: 12px 8px 12px 50px;
     user-select: none;
     cursor: pointer;
     position: relative;
+    color: #850122;
 }
 
 ul li::before{
@@ -83,12 +84,12 @@ ul li::before{
     background-image: url(imagens/uncheck.png);
     background-size: cover;
     background-position: center;
-    top: 12px;
+    top: 8px;
     left: 8px;
 }
 
 ul li.checado{
-    color: #555;
+    color: #b3918d;
     text-decoration: line-through;
 }
 
@@ -103,14 +104,14 @@ ul li span{
     width: 40px;
     height: 40px;
     font-size: 22px;
-    color: #555;  
+    color: #b3918d;  
     line-height: 40px; 
     text-align: center; 
     border-radius: 50%;
 }
 
 ul li span:hover{
-    background: #edeef0;
+    background: #ffcccc;
 }
 
 h2{
