@@ -12,6 +12,10 @@ As tarefas são salvas no navegador utilizando Local Storage, permitindo que ela
 
 * Marcar tarefas como concluídas
 
+* Editar tarefas (botão de lápis ou duplo clique)
+
+* Reordenar tarefas (arrastando ou com as setas do teclado)
+
 * Remover tarefas da lista
 
 * Salvamento automático das tarefas no navegador

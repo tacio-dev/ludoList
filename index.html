@@ -1,23 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LudoList</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="Ludo-APP">
-            <h2>LudoList <img src="imagens/images.png"></h2>
-            <div class="linha">
-                <input type="text" id="input-box" placeholder="Escreva uma tarefa">
-                <button onclick="adicionarTarefa()">Adicionar</button>
+    <main class="app">
+        <header>
+            <img src="imagens/images.png" alt="">
+            <div>
+                <h1>LudoList</h1>
+                <p id="resumo" aria-live="polite"></p>
             </div>
-            <ul id="container-lista">
-            </ul>
-        </div>
-    </div>
+        </header>
+        <div class="progresso"><div id="barra"></div></div>
+        <form id="form-tarefa">
+            <input type="text" id="input-box" placeholder="Escreva uma tarefa" aria-label="Nova tarefa" autocomplete="off">
+            <button type="submit">Adicionar</button>
+        </form>
+        <ul id="container-lista"></ul>
+        <p id="vazio">Sua lista está vazia. Escreva a primeira tarefa acima.</p>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>
