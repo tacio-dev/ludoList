@@ -1,140 +1,74 @@
-*{
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-    box-sizing: border-box;
+:root{
+    color-scheme: light dark;
+    --fundo: #dff3ee;
+    --folha: #ffffff;
+    --tinta: #142b3a;
+    --suave: #5d7480;
+    --linha: #dbe7e6;
+    --menta: #25e6c8;
 }
-
-.container{
-    width: 100%;
-    min-height: 100vh;
-    background: linear-gradient(133deg, #081935 , #2266b9 );
-    padding: 10px;
-    
+@media (prefers-color-scheme: dark){
+    :root{ --fundo:#0c1b24; --folha:#142b3a; --tinta:#eaf6f4; --suave:#93abb4; --linha:#294453; }
 }
-
-
-.Ludo-APP{
-    width: 100%;
-    max-width: 540px;
-    background: #ffffff;
-    margin: 100px auto 20px;
-    padding: 40px 30px 70px;
-    border-radius: 25px
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+    min-height:100vh;
+    padding:48px 14px;
+    background:var(--fundo);
+    color:var(--tinta);
+    font-family:'Bricolage Grotesque', system-ui, sans-serif;
 }
-
-.Ludo-APP h2{
-    color: #20437c  ;
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
+.app{
+    max-width:560px;
+    margin:0 auto;
+    background:var(--folha);
+    border:2px solid var(--tinta);
+    border-radius:18px;
+    box-shadow:8px 8px 0 var(--menta);
+    padding:28px;
 }
-
-.Ludo-APP h2 img{
-    width: 30px;
-    margin-left: 10px;
+header{ display:flex; align-items:center; gap:16px; }
+header img{ width:58px; background:#fff; border-radius:12px; padding:6px; }
+h1{ font-size:2.6rem; font-weight:800; line-height:1; letter-spacing:-.03em; }
+#resumo{ color:var(--suave); margin-top:4px; }
+.progresso{ height:10px; margin:20px 0; background:var(--linha); border-radius:9px; overflow:hidden; }
+#barra{ height:100%; width:0; background:var(--menta); transition:width .3s; }
+form{ display:flex; gap:10px; margin-bottom:16px; }
+input[type=text]{
+    flex:1; min-width:0;
+    font:inherit; color:inherit; background:transparent;
+    border:2px solid var(--linha); border-radius:10px;
+    padding:12px 14px;
 }
-
-.linha{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #e9e9e9;
-    border-radius: 30px;
-    padding-left: 20px;
-    margin-bottom: 25px;
+button{ font:inherit; cursor:pointer; border:0; background:none; color:inherit; }
+form button{ background:var(--tinta); color:var(--folha); font-weight:600; padding:12px 20px; border-radius:10px; }
+:focus-visible{ outline:3px solid var(--menta); outline-offset:2px; }
+ul{ list-style:none; }
+li{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 0;
+    border-bottom:1px solid var(--linha);
+    background:var(--folha);
 }
-
-input{
-    flex: 1;
-    border: none;
-    outline: none;
-    background: transparent;
-    padding: 10px;
+li.arrastando{ background:var(--linha); border-radius:8px; }
+.alca{ cursor:grab; touch-action:none; user-select:none; color:var(--suave); font-size:20px; padding:6px; }
+.check{
+    appearance:none; flex:none; cursor:pointer;
+    width:26px; height:26px; border-radius:50%;
+    border:2px solid var(--tinta);
+    display:grid; place-content:center;
 }
-
-button{
-    border: none;
-    outline: none;
-    padding: 16px 25px;
-    background: #174883  ; 
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 550;
-    cursor: pointer;
-    border-radius: 40px;
+.check:checked{ background:var(--menta); border-color:var(--menta); }
+.check:checked::after{ content:'✓'; color:#142b3a; font-weight:800; }
+.texto, .edicao{ flex:1; min-width:0; }
+.texto{ font-size:1.1rem; overflow-wrap:anywhere; }
+li.checado .texto{ color:var(--suave); text-decoration:line-through; }
+.acao{ width:36px; height:36px; flex:none; border-radius:8px; color:var(--suave); font-size:20px; }
+.acao:hover{ background:var(--linha); color:var(--tinta); }
+#vazio{ text-align:center; color:var(--suave); padding:24px 0 6px; }
+@media (max-width:520px){
+    body{ padding:16px 10px; }
+    .app{ padding:18px 14px; box-shadow:5px 5px 0 var(--menta); }
+    form{ flex-direction:column; }
 }
-
-ul li{
-    list-style: none;
-    font-size: 18px;
-    padding: 12px 8px 12px 50px;
-    user-select: none;
-    cursor: pointer;
-    position: relative;
-    color: #20437c;
-}
-
-ul li::before{
-    content: '';
-    position: absolute;
-    height: 28px;
-    width: 28px;
-    border-radius: 50%;
-    background-image: url(imagens/uncheck.png);
-    background-size: cover;
-    background-position: center;
-    top: 8px;
-    left: 8px;
-}
-
-ul li.checado{
-    color: #596372;
-    text-decoration: line-through;
-}
-
-ul li.checado::before{
-    background-image: url(imagens/Eo_circle_green_checkmark.svg.png);
-}
-
-ul li span{
-    position: absolute;
-    right: 0;
-    top: 5px;
-    width: 40px;
-    height: 40px;
-    font-size: 22px;
-    color: #6C7F8F;  
-    line-height: 40px; 
-    text-align: center; 
-    border-radius: 50%;
-}
-
-ul li span:hover{
-    background: #e4e8eb;
-}
-
-h2{
-    justify-content: center;
-}
-
-
-@media (max-width: 600px){
-
-    .Ludo-APP{
-        padding: 25px 20px 30px;
-    }
-
-    .linha{
-        flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
-        padding: 15px;
-    }
-
-    button{
-        width: 100%;
-        padding: 14px;
-    }
-
-}
+@media (prefers-reduced-motion:reduce){ #barra{ transition:none; } }
